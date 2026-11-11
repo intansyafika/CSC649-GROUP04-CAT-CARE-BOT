@@ -11,6 +11,14 @@ This project is being developed locally using Visual Studio Code.
 | Roha | rohadatul-radzuan | Backend Developer |
 | Nurun | nrunjwa | Domain Specialist |
 
+## Project Structure
+
+- `app/` - chatbot interface
+- `data/` - cat care dataset (Q&A pairs)
+- `docs/` - project documentation
+- `src/` - chatbot source code
+- `tests/` - sample questions for testing
+
 ## Domain and dataset
 ## Architecture
 ## Model
