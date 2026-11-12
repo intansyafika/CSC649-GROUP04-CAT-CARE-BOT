@@ -8,8 +8,6 @@ CSV : Question, Answers
 **Full Dataset:** [Downlaod cat_qa.csv](.data/cat_qa.csv)
 
 ## Dataset Preview
-
-Question 1
 1. How often should I feed my adult cat?
    Answer: Most adult cats eat two meals a day, about 12 hours apart. If you are feeding dry kibble, some cats survive on free-range eating as long as they don't overeat or have weight problems. 
 2. What human foods that are toxic to cats?
