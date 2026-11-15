@@ -6,7 +6,7 @@ This project is being developed locally using Visual Studio Code.
 ## Team
 | Name | GitHub username | Role |
 |------|-----------------|------|
-| Intan | Intan Syafika | Project Leader |
+| Intan | intansyafika | Project Leader |
 | Reena | AmiraIzreena | Frontend Developer |
 | Roha | rohadatul-radzuan | Backend Developer |
 | Nurun | nrunjwa | Domain Specialist |
