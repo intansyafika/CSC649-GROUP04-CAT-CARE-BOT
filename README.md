@@ -21,6 +21,18 @@ This project is being developed locally using Visual Studio Code.
 
 ## Domain and dataset
 ## Architecture
+## Interface framework
+
+We use **Gradio** for the chatbot interface (`app/app.py`).
+
+Why Gradio:
+- It is Python-only and runs locally with one command.
+- It is already in `requirements.txt`.
+- The UI only calls `get_answer(question)` from `src/chatbot.py`, so the
+  frontend and backend can be developed separately.
+
+Run: `python app/app.py`
+
 ## Model
 ## How to run
 ## Demo
