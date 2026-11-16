@@ -1,2 +1,25 @@
-Question, Expected answer
-How often should I feed an adult cat?, Usually two meals a day.
+Question,Expected answer,Type
+How many times a day should I feed my adult cat?,"About two meals a day, roughly 12 hours apart.",covered
+Can cats eat chocolate or grapes?,"No. Chocolate and grapes are toxic to cats.",covered
+My cat stopped using her litter box. What could be wrong?,"A dirty box, stress, a litter change or a medical issue. Clean daily and see a vet.",covered
+How often does an adult cat need a vet check-up?,"At least once a year; senior cats about every six months.",covered
+What can I do to keep my cat from scratching the sofa?,"Provide a sisal or cardboard scratching post and reward use; double-sided tape on corners helps.",covered
+Should I choose wet food or dry food for my cat?,"Both have benefits; wet food supports urinary and kidney health, and a mix gives balanced hydration and dental benefits.",covered
+Why does my cat knead me and purr at the same time?,"Instinct from kittenhood; it signals comfort and affection.",covered
+Do cats that stay indoors need flea prevention?,"Yes, year-round, because fleas and ticks can come in on clothes, shoes or other pets.",covered
+How often should I scoop the litter box?,"Once or twice daily; empty and wash the whole box every one to two weeks.",covered
+How much water should my cat drink every day?,"About 3.5 to 4.5 ounces per 5 pounds of body weight, including water from wet food.",covered
+How long do cats usually sleep each day?,"Fallback reply (not in dataset)",not_in_dataset
+At what age should a kitten be spayed or neutered?,"Fallback reply (not in dataset)",not_in_dataset
+How do I introduce a new kitten to my older cat?,"Fallback reply (not in dataset)",not_in_dataset
+Can cats drink cow's milk?,"Fallback reply (not in dataset)",not_in_dataset
+Why is my cat hissing at me?,"Fallback reply (not in dataset)",not_in_dataset
+How do I brush my cat's teeth?,"Fallback reply (not in dataset)",not_in_dataset
+What vaccines does a kitten need?,"Fallback reply (not in dataset)",not_in_dataset
+How can I tell if my cat is overweight?,"Fallback reply (not in dataset)",not_in_dataset
+What is the capital of Malaysia?,"Fallback reply (outside cat care)",off_topic
+How do I train my dog to sit?,"Fallback reply (outside cat care)",off_topic
+Can you write a Python function to sort a list?,"Fallback reply (outside cat care)",off_topic
+What is the weather like today?,"Fallback reply (outside cat care)",off_topic
+Give me a nasi lemak recipe.,"Fallback reply (outside cat care)",off_topic
+What is 15 multiplied by 12?,"Fallback reply (outside cat care)",off_topic
