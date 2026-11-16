@@ -34,6 +34,14 @@ Why Gradio:
 Run: `python app/app.py`
 
 ## Model
+
+**Primary Choice:** Google Gemini API 
+**Reason:** It provides strong instruction following without requiring heavy local GPU resources. This allows all team members to run and test the chatbox easily. We will use it to process the custom Q&A context and generate natural cat care advice. 
+
+**Fallback:** Hugging Face small instruct model (if API is unavailable during the demo).
+
+**Environment Variables:** Requires 'GEMINI_API_KEY' (see '.env.example').No real API keys are committed to this repository.
+
 ## How to run
 ## Demo
 ## Limitations
