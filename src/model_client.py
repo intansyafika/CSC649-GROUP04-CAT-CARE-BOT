@@ -1,17 +1,19 @@
 import os
 from dotenv import load_dotenv
+import google.generativeai as genai
 
 load_dotenv()
 
-def generate_response(prompt: str,context: str): -> str:
+def setup_gemini_client():
     """
-    Placeholder function to generate a response using the chosen model.
-    Currently returns a mock response for testing the pipeline.
+    Loads the GEMINIAPI_KEY from environment variables and configures the Google Generative AI client with it.
     """
-api_key = os.getenv("GEMINI_API_KEY")
+    api_key = os.getenv("GEMINI_API_KEY")
+    if not api_key:
+        raise ValueError("GEMINI_API_KEY is not set in the environment variables. Did you copy .env.example to .env?")
 
-if not api_key:
-    return "Error: GEMINI_API_KEY is not set in the environment variables."
+    genai.configure(api_key=api_key)
+    print("Google Generative AI client configured successfully with GEMINIAPI_KEY.")
 
-mock_reply = f"[Backend Skeleton] I received your prompt: '{prompt}' with context: '{context}'. This is a mock response."
-return mock_reply
+    if __name__ == "__main__":
+        setup_gemini_client()
