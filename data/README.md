@@ -2,7 +2,11 @@
 
 Custom Q&A dataset on cat care and breeds
 
-sources: to be listed
+sources: 
+1. https://www.petmd.com/cat/general-health/complete-cat-health-guide-every-life-stage
+2. https://icatcare.org/cat-advice/cat-carer-guides
+3. https://www.aspca.org/pet-care/cat-care/general-cat-care
+
 CSV : Question, Answers
 
 **Full Dataset:** [Downlaod cat_qa.csv](.data/cat_qa.csv)
