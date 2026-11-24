@@ -1,4 +1,8 @@
+
  """Backend entry point used by the Gradio frontend (app/app.py).
+
+"""Backend entry point used by the Gradio frontend (app/app.py).
+e33fe4fe397556d6110cfadae7897e72f32aa717
 
 Contract: get_answer(question: str) -> str
 """

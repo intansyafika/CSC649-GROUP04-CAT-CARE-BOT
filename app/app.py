@@ -4,6 +4,7 @@ Run from the repository root:
     python app/app.py
 """
 import sys
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as ReplyTimeout
 from pathlib import Path
 
 import gradio as gr
@@ -23,6 +24,10 @@ except ImportError:
 
 WELCOME = ("Hi, I'm Cat Care Bot! 🐱 Ask me anything about cat care, "
            "behaviour, food or breeds.")
+REPLY_TIMEOUT_SECONDS = 20
+TIMEOUT_MESSAGE = ("The bot is taking too long to respond. "
+                   "Please try again in a moment. 🐾")
+_executor = ThreadPoolExecutor(max_workers=4)
 SUGGESTIONS = [
     "How often should I feed my adult cat?",
     "What human foods are toxic to cats?",
@@ -140,11 +145,13 @@ def reply(message, history):
         return "", history
     history = history + [{"role": "user", "content": message}]
     try:
-        answer = get_answer(message)
+        answer = _executor.submit(get_answer, message).result(
+            timeout=REPLY_TIMEOUT_SECONDS)
+    except ReplyTimeout:
+        answer = TIMEOUT_MESSAGE
     except Exception:
         answer = "Sorry, I couldn't get an answer right now. Please try again. 🐾"
     return "", history + [{"role": "assistant", "content": answer}]
-
 
 def reply_stream(message, history):
     """Show the user's bubble and a typing indicator first, then the answer."""
