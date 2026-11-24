@@ -11,12 +11,21 @@ FALLBACK_MESSAGE = (
     "Please try again, or consult a veterinarian for urgent concerns."
 )
 
+OUT_OF_SCOPE_MESSAGE = (
+    "I'm a Cat Care Assistant, so I can only answer questions related to cats, "
+    "their health, and their breeds. Please ask me a cat-related question! 🐈"
+)
 
 def get_answer(question: str) -> str:
     context = find_best_match(question, _dataset)
+    
+    # If no context is found, the question is outside our dataset
+    if not context:
+        print("Question outside dataset scope. Returning fallback message.")
+        return OUT_OF_SCOPE_MESSAGE
+        
     try:
         return generate_response(question, context)
     except Exception as e:
-        # LLM unavailable (e.g. 503 / quota): use the dataset answer if we have one
         print(f"LLM unavailable, using fallback: {e}")
         return context or FALLBACK_MESSAGE
