@@ -1,7 +1,3 @@
- """Backend entry point used by the Gradio frontend (app/app.py).
-
-Contract: get_answer(question: str) -> str
-"""
 from pathlib import Path
 
 from src.retrieval import load_dataset, find_best_match
