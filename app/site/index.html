@@ -1,29 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Happy Paws Cat Care</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Klinik Veterinar Sentosa</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav>
-    <b>🐾 Happy Paws Cat Care</b>
-    <div><a href="#">Home</a> <a href="#">Tips</a> <a href="#">Shop</a> <a href="#">Contact</a></div>
-  </nav>
+    <div class="topbar">
+        <span>Call us: 03-1234 5678</span>
+        <span>Open daily 9.00 am - 7.00 pm</span>
+    </div>
 
-  <header>
-    <h1>Everything your cat needs</h1>
-    <p>Simple guides for feeding, health and behaviour. Questions? Ask our chat bot.</p>
-  </header>
+    <header class="site-header">
+        <div class="logo">Klinik Veterinar <strong>Sentosa</strong></div>
+        <nav>
+        <a href="#">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About us</a>
+        <a href="#contact">Contact</a>
+        </nav>
+    </header>
 
-  <section class="cards">
-    <div class="card"><h3>Feeding guide</h3><p>How much and how often to feed.</p></div>
-    <div class="card"><h3>Health basics</h3><p>Vet visits and warning signs.</p></div>
-    <div class="card"><h3>Behaviour</h3><p>Scratching, kneading and play.</p></div>
-  </section>
-  
-  <!-- the chat bot popup -->
-  <iframe id="chat-box" src="http://127.0.0.1:7860" title="Cat Care Bot"></iframe>
+    <section class="hero">
+        <h1>Caring for your pets, every day</h1>
+        <p>Check-ups, vaccinations and treatment for cats and dogs, from a friendly team near you.</p>
+        <a class="button" href="#contact">Book an appointment</a>
+    </section>
+
+    <section id="services" class="section">
+        <h2>Our services</h2>
+        <div class="services">
+        <div class="service"><h3>Vaccination</h3><p>Keep your pet protected with regular vaccines.</p></div>
+        <div class="service"><h3>Health check-up</h3><p>Yearly check-ups to catch problems early.</p></div>
+        <div class="service"><h3>Dental care</h3><p>Teeth cleaning and mouth examinations.</p></div>
+        <div class="service"><h3>Surgery</h3><p>Spaying, neutering and minor operations.</p></div>
+        <div class="service"><h3>Grooming</h3><p>Bathing, nail trimming and coat care.</p></div>
+        <div class="service"><h3>Pet boarding</h3><p>A safe place for your pet while you are away.</p></div>
+        </div>
+    </section>
+
+    <section id="about" class="section grey">
+        <div class="two-col">
+        <div>
+            <h2>About us</h2>
+            <p>We are a small neighbourhood clinic. Our vets have looked after local pets for over ten years, and we treat every animal like our own.</p>
+            <p>Have a quick question about your cat? Use the chat assistant at the bottom right of this page.</p>
+        </div>
+        <div>
+            <h2>Opening hours</h2>
+            <table>
+            <tr><td>Monday - Friday</td><td>9.00 am - 7.00 pm</td></tr>
+            <tr><td>Saturday</td><td>9.00 am - 5.00 pm</td></tr>
+            <tr><td>Sunday</td><td>10.00 am - 2.00 pm</td></tr>
+            </table>
+        </div>
+        </div>
+    </section>
+    
+    <footer id="contact">
+        <p>No. 12, Jalan Bunga Raya, 40000 Shah Alam, Selangor</p>
+        <p>03-1234 5678 &nbsp;|&nbsp; hello@sentosavet.example</p>
+        <p class="small">&copy; 2026 Klinik Veterinar Sentosa. Demo page for a class project.</p>
+    </footer>
+
+    <!-- the chat bot popup -->
+    <iframe id="chat-box" src="http://127.0.0.1:7860" title="Cat Care Bot"></iframe>
 </body>
 </html>
