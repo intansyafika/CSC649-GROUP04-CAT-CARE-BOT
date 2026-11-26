@@ -167,11 +167,30 @@ footer p {
 #chat-box {
     position: fixed;
     right: 24px;
-    bottom: 24px;
+    bottom: 100px;
     width: 380px;
     height: 560px;
     max-width: calc(100vw - 32px);
     border: 0;
     border-radius: 20px;
     box-shadow: 0 8px 30px rgba(0, 0, 0, .25);
+}
+
+/* round chat button (bottom right) */
+#chat-button {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--orange);
+    color: #fff;
+    font-size: 30px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .3);
+}
+#chat-button:hover {
+    background: var(--orange-dark);
 }
