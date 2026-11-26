@@ -38,3 +38,17 @@ header {
   padding: 20px;
   width: 220px;
 }
+
+
+/* chat popup (bottom right) */
+#chat-box {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 380px;
+  height: 560px;
+  max-width: calc(100vw - 32px);
+  border: 0;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .25);
+}
