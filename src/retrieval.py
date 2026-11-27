@@ -14,7 +14,7 @@ def load_dataset(file_path='data/cat_qa.csv'):
             dataset.append(row)
     return dataset
 
-def find_best_match(user_question, dataset, threshold=0.4):
+def find_best_match(user_question, dataset, threshold=0.6):
     if not dataset:
         return None
     
