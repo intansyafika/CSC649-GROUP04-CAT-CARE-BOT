@@ -46,7 +46,7 @@ def generate_response(user_question, context_answer):
 
     # New SDK uses client.models.generate_content
     response = client.models.generate_content(
-        model="gemini-3.8-flash",
+        model="gemini-3.8-flash",  # Recommended to use 2.0-flash, faster and more stable
         contents=prompt,
         config={
             "system_instruction": system_instruction
