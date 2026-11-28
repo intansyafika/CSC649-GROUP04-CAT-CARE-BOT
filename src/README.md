@@ -4,7 +4,7 @@ Backend: model/API integration, retrieval and prompt templates
 This folder contains the core backend logic for the Cat Care Bot. It is responsible for loading the custom dataset, finding the most relevant information, and communicating with the LLM (Google Gemini) to generate a natural response.
 
 ## Backend Architecture Flow
-1. **User Input** -> The frontend (`app/app.py`) sends the user's question to the backend.
+1. **User Input** -> The frontend (`app/app.py`) sends the users' question to the backend
 2. **Retrieval (`retrieval.py`)** -> The backend loads `data/cat_qa.csv` and uses a string similarity algorithm to find the closest matching Q&A pair.
 3. **Prompt Injection (`model_client.py`)** -> The matched answer is injected into a strict prompt template along with a system instruction.
 4. **Generation (`model_client.py`)** -> The prompt is sent to the Google Gemini API, which generates a conversational reply based on the provided context.
