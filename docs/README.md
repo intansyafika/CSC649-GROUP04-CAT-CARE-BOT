@@ -4,7 +4,7 @@ Architecture diagram, slides (PDF), meeting notes and screenshots.
 
 ## Architecture Diagram
 
-![Cat Care Bot Architecture Diagram](./architecture.png)
+![Cat Care Bot Architecture Diagram](./architecture-diagram.png)
 
 
 ## System Flow Diagram
@@ -17,3 +17,5 @@ Architecture diagram, slides (PDF), meeting notes and screenshots.
 The following document contains the early test-checking details and information about the Cat Care Bot chatbot.
 
 [**View Early Test-Checking Chatbot Details (PDF)**](early-test-checking-chatbot.pdf)
+
+[**View Chatbot Validation Accuracy (PDF)**](chatbot_validation_accuracy.pdf)
