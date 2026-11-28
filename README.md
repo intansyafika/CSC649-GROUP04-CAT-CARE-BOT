@@ -8,12 +8,12 @@ This project is being developed locally using Visual Studio Code.
 |------|-----------------|------|
 | Intan | intansyafika | Project Leader |
 | Reena | AmiraIzreena | Frontend Developer |
-| Roha | rohadatul-radzuan | Backend Developer |
+| Roha | rohadatulakma5-rgb | Backend Developer |
 | Nurun | nrunjwa | Domain Specialist |
 
 ## Project Structure
 
-- `app/` - chatbot interface
+- `app/` - chatbot interface (Gradio chat in `app.py`, demo website in `site/`)
 - `data/` - cat care dataset (Q&A pairs)
 - `docs/` - project documentation
 - `src/` - chatbot source code
@@ -31,30 +31,42 @@ sources:
 2. https://icatcare.org/cat-advice/cat-carer-guides
 3. https://www.aspca.org/pet-care/cat-care/general-cat-care
 
-Format: CSV (`data/cat_qa.csv`), structured as question-and-answer pairs across two columns: `Question` and `Answers`.
+Format: CSV (`data/cat_qa.csv`) 39 question-and-answer pairs across two columns: `Question` and `Answer`. The answers are written or summarised by the team from the sources above.
 
 ## Architecture
 
+![Architecture diagram](docs/architecture.png)
+![System flow diagram](docs/flow.png)
 
-**Cat-Care Bot** uses a modular Python pipeline connecting a Gradio chat UI, string-similarity dataset retrieval, and the Google Gemini API:
+**Cat-Care Bot** is a Python pipeline: a Gradio chat interface, keyword-based dataset retrieval, and the Google Gemini API.
 
-1. **Chat Interface (`app/app.py`):** Built with **Gradio**, providing a web chat UI with user/bot message bubbles, suggested starter questions, a "New chat" reset button, and a veterinary disclaimer note. User queries are passed to `get_answer(question: str) -> str` in `src/chatbot.py`.
-2. **Dataset Retrieval (`src/retrieval.py` & `data/cat_qa.csv`):** Loads Q&A pairs from `data/cat_qa.csv` using Python's `csv.DictReader` (`load_dataset()`) and compares the user's query against stored questions using `difflib.SequenceMatcher` (`find_best_match()` with a `0.4` similarity threshold) to retrieve the closest matching answer.
-3. **LLM Response Generation (`src/model_client.py` & `google-genai`):** Initializes the Gemini client (`gemini-2.0-flash`) using the `google-genai` SDK and `GEMINI_API_KEY` from `.env`. Through `generate_response()`, it injects any matched dataset answer into a structured system prompt—or falls back to general knowledge with an AI disclaimer when no match exceeds the threshold—to generate friendly, grounded cat-care advice.
+1. **Chat interface (`app/app.py`):** a Gradio chat window (message bubbles, suggested questions, typing indicator, "New chat", timeout message, veterinary disclaimer). It sends the question and the last few messages to `get_answer(question, history)` in `src/chatbot.py`. A demo website in `app/site/` shows the chat as a popup.
+2. **Retrieval (`src/retrieval.py`, `data/cat_qa.csv`):** loads the Q&A pairs and finds the 3 pairs that share the most important words with the question (`find_top_matches()`). Rare words count more than common ones, so rephrased questions still match.
+3. **Answer generation (`src/model_client.py`, `src/chatbot.py`):** the 3 closest pairs and the recent conversation are sent to Gemini (`gemini-3.5-flash-lite`) with instructions to answer from that context, to refuse questions that are not about cats, and to advise a veterinarian when the dataset does not cover the question. Simple greetings are answered directly. The API key is read from `.env`.
 
 ## Interface framework
 
-We use **Gradio** for the chatbot interface (`app/app.py`).
+The interface has two parts:
+
+- **Chat (Gradio, `app/app.py`):** the chat window with message bubbles, suggested questions, a typing indicator, a "New chat" button, a message when the backend is slow, and a veterinary disclaimer. It sends the question and the last few messages to `get_answer` in `src/chatbot.py`.
+- **Demo website (`app/site/`):** a simple vet clinic page in plain HTML, CSS and JavaScript. A round cat button opens the chat as a popup, and an enlarge button makes the popup bigger. The popup is the Gradio chat shown inside the page, so the chat app must be running.
 
 Why Gradio:
 - It is Python-only and runs locally with one command.
 - It is already in `requirements.txt`.
-- The UI only calls `get_answer(question)` from `src/chatbot.py`, so the
-  frontend and backend can be developed separately.
+- The UI only calls `get_answer`, so the frontend and backend can be developed separately.
 
-Run: `python app/app.py`
+Run: `python app/app.py`, then see "How to run" below.
 
 ## Model
+
+**Model:** Google Gemini API, `gemini-3.5-flash-lite` (set in `src/model_client.py`).
+
+**Reason:** it follows instructions well, answers quickly, and needs no GPU, so every team member can run and test the chatbot on a laptop. It rewrites the matched dataset answers into natural cat care advice.
+
+**When the AI service is unavailable** (busy or quota used up), the bot cannot generate a reply, so it shows a short apology message. The free tier is limited (about 20 requests a day per model), so each team member uses their own API key.
+
+**Environment variable:** `GEMINI_API_KEY` (see `.env.example`). No real API keys are committed to this repository.
 
 **Primary Choice:** Google Gemini API 
 **Reason:** It provides strong instruction following without requiring heavy local GPU resources. This allows all team members to run and test the chatbox easily. We will use it to process the custom Q&A context and generate natural cat care advice. 
@@ -133,11 +145,14 @@ This takes a few minutes the first time.
 ```
 python app/app.py
 ```
-Open http://127.0.0.1:7860 in your browser and ask a question, for example
-"How often should I feed my adult cat?". Press `Ctrl+C` in the terminal to stop.
+Keep this terminal open. Then choose one:
 
-Next time, you only need to activate the virtual environment (step 2, the activate
-command) and run step 5.
+- **Chat only:** open http://127.0.0.1:7860 in your browser.
+- **Chat on the demo website:** open the file `app/site/index.html` (double-click it) and click the round cat button at the bottom right. The chat opens as a popup.
+
+Ask a question, for example "How often should I feed my adult cat?". Press `Ctrl+C` in the terminal to stop.
+
+Next time, you only need to activate the virtual environment (step 2, the activate command) and run step 5.
 
 ### Troubleshooting
 | Problem | Fix |
@@ -147,7 +162,17 @@ command) and run step 5.
 | "The bot is taking too long to respond" | The AI service did not answer within 20 seconds. Wait a moment and ask again. |
 | `(.venv)` does not appear | Run the activate command from step 2 again. |
 | "The backend is not connected yet" | `src/chatbot.py` is missing. Ask the Backend Developer. |
+| The popup on the demo website is empty ("refused to connect") | The chat app is not running. Start `python app/app.py` first and check it says port 7860. |
 
 ## Demo
 ## Limitations
+
+- The dataset is small (NN Q&A pairs), so some cat questions are not covered. The bot then gives short general advice and recommends a veterinarian.
+- Retrieval is based on shared words, so unusual wording or spelling mistakes can still miss the right answer.
+- The bot depends on the Gemini API. The free tier has daily limits and is sometimes busy or slow.
+- It remembers only the last few messages of a conversation, and nothing after "New chat".
+- It is mainly in English, with a few greetings in other languages.
+- The demo website popup needs the chat app to be running.
+- General information only. It does not diagnose and it is not veterinary advice.
+
 ## GenAI use
