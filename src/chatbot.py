@@ -4,6 +4,7 @@ Contract: get_answer(question: str, history: list | None = None) -> str
 `history` is the recent conversation, a list of {"role", "content"} messages.
 It is optional, so calling get_answer(question) still works.
 """
+
 import re
 from pathlib import Path
 
