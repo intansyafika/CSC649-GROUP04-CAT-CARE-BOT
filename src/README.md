@@ -1,22 +1,22 @@
 # src
-**Backend Documentation**
-This folder contains the core backend logic for the Cat Care Bot. It is responsible for loading the custom dataset, retrieving the most relevant information, and communicating with the Google Gemini API to generate natural, domain-specific responses.
+**Backend Documentation by Rohadatul Akma**
+
+This folder contains the core backend logic for the Cat Care Bot. It is responsible for loading the custom dataset, retrieving the most relevant information, and communicating with the Google Gemini API to generate natural, domain-specific responses. It also maintains conversation memory to handle follow-up questions.
 
 ## Backend Architecture Flow
 
-1. **User Input:** The frontend (`app/app.py`) captures the user's message and sends it to the backend via the `get_answer()` function.
-2. **Greeting & Intent Check (`chatbot.py`):** The backend first cleans the input. If the user is just saying hello (e.g., "Hi", "Assalamualaikum"), the bot responds instantly with a predefined greeting without needing to call the LLM.
-3. **Retrieval (`retrieval.py`):** For actual questions, the backend searches the `data/cat_qa.csv` dataset using a string similarity algorithm (`difflib.SequenceMatcher`). It looks for the closest matching question.
-4. **Out-of-Scope Filter:** If the user's question does not meet the similarity threshold (meaning it's not a cat-related question), the backend immediately rejects it with a polite out-of-scope message.
-5. **Prompt Injection (`model_client.py`):** If a valid match is found, the retrieved answer is injected into a strict prompt template as "Context". 
-6. **Generation (`model_client.py`):** The prompt (containing the user question + context + system persona) is sent to the Google Gemini API. Gemini generates a conversational, natural reply.
-7. **Fallback Mechanism:** If the Gemini API is down or hits a quota limit, the backend gracefully falls back to returning the raw dataset answer so the chatbot never crashes during a demo.
+1. **User Input & History:** The frontend (`app/app.py`) captures the user's message and sends it to the backend via `get_answer(question, history)`. The `history` allows the bot to understand follow-up questions (e.g., "what about once a day?").
+2. **Greeting & Intent Check (`chatbot.py`):** The backend cleans the input using regex. If the user is just saying hello (e.g., "Hi", "Assalamualaikum"), the bot responds instantly with a predefined greeting without calling the LLM (saving API quota).
+3. **Advanced Retrieval (`retrieval.py`):** For actual questions, the backend searches the `data/cat_qa.csv` dataset. Instead of simple string matching, it uses a custom keyword-weighting algorithm (similar to TF-IDF). It filters out stop words, normalizes suffixes, and finds the top 3 most relevant Q&A pairs based on shared important words.
+4. **Prompt Injection & Scope Enforcement (`model_client.py`):** The top matches are injected into the prompt as "Context". The system instruction strictly forbids Gemini from answering non-cat questions. If the question is out of scope, it returns a specific `OUT_OF_SCOPE_REPLY`.
+5. **Generation (`model_client.py`):** The prompt (Question + Context + History + System Persona) is sent to the `gemini-3.5-flash-lite` model. 
+6. **Fallback Mechanism:** If the Gemini API is down or hits a quota limit, the backend gracefully falls back to returning the raw dataset answer (if the match score is strong, `>= 0.6`) so the chatbot never crashes during a demo.
 
 ## File Descriptions
 
-- **`chatbot.py`**: The main entry point for the frontend. It exposes the `get_answer(question)` function. It orchestrates the entire pipeline, handles greeting dictionaries, manages out-of-scope rejections, and catches API errors gracefully.
-- **`retrieval.py`**: Contains `load_dataset()` and `find_best_match()`. It uses Python's built-in `csv` and `difflib` modules. By keeping the threshold strict (0.6), it ensures the bot only answers questions related to cats.
-- **`model_client.py`**: Contains the prompt engineering logic and API integration using the new `google-genai` SDK. It includes a `system_instruction` to ensure the AI acts strictly as a Cat Care Assistant, preventing it from giving hallucinated medical advice.
+- **`chatbot.py`**: The main entry point. It exposes `get_answer(question, history)`. It handles multi-language greetings, routes the query to the retrieval system, and manages the fallback logic if the LLM is unavailable.
+- **`retrieval.py`**: Contains `load_dataset()` and `find_top_matches()`. It uses mathematical weighting (via the `math` module) to calculate how important a word is. It returns the top 3 matches with a normalized score between 0 and 1.
+- **`model_client.py`**: Contains the prompt engineering and API integration. It defines the strict `SYSTEM_INSTRUCTION` (persona, rules, scope boundaries) and formats the conversation history and context before sending the request to Gemini.
 
 ## Setup & Environment
 
