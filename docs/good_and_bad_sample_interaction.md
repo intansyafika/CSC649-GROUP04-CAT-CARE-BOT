@@ -125,3 +125,7 @@ Three examples of questions outside the dataset, and how the bot's fallback beha
 - **Bot:** Bot gives the same generic fallback message (cat questions only). It does not say it cannot book appointments or suggest contacting the clinic.
 - **Why it is bad:** The generic message does not explain what the bot cannot do. See Bad 6 for the improvement.
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> 6ae95e5289e539008631ad1039a16e3905d3b7eb
