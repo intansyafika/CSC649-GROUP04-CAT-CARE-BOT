@@ -167,7 +167,7 @@ Next time, you only need to activate the virtual environment (step 2, the activa
 ## Demo
 ## Limitations
 
-- The dataset is small (NN Q&A pairs), so some cat questions are not covered. The bot then gives short general advice and recommends a veterinarian.
+- The dataset is small (39 Q&A pairs), so some cat questions are not covered. The bot then gives short general advice and recommends a veterinarian.
 - Retrieval is based on shared words, so unusual wording or spelling mistakes can still miss the right answer.
 - The bot depends on the Gemini API. The free tier has daily limits and is sometimes busy or slow.
 - It remembers only the last few messages of a conversation, and nothing after "New chat".
