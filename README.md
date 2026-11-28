@@ -175,4 +175,13 @@ Next time, you only need to activate the virtual environment (step 2, the activa
 - The demo website popup needs the chat app to be running.
 - General information only. It does not diagnose and it is not veterinary advice.
 
-## GenAI use
+## GenAI Use and Declaration
+
+The following documents contain the individual Generative AI declarations submitted by each group member.
+
+| Group Member | GenAI Declaration |
+|---|---|
+| Intan | [View PDF](docs/Perisytiharan-KBG-intan.pdf) |
+| Reena | [View PDF](docs/Perisytiharan-KBG-amira.pdf) |
+| Roha | [View PDF](docs/Perisytiharan-KBG-roha.pdf) |
+| Nurun | [View PDF](docs/Perisytiharan-KBG-nurun.pdf) |
