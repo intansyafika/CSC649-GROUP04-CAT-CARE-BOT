@@ -1,4 +1,5 @@
 # src
+**Backend Documentation**
 This folder contains the core backend logic for the Cat Care Bot. It is responsible for loading the custom dataset, retrieving the most relevant information, and communicating with the Google Gemini API to generate natural, domain-specific responses.
 
 ## Backend Architecture Flow
