@@ -3,6 +3,7 @@
 Run from the repository root:
     python app/app.py
 """
+import inspect
 import sys
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as ReplyTimeout
 from pathlib import Path
@@ -170,14 +171,22 @@ THEME = gr.themes.Soft(primary_hue="orange", font=[gr.themes.GoogleFont("Nunito"
 def initial():
     return [{"role": "assistant", "content": WELCOME}]
 
+def ask_backend(message, past):
+    """Call the backend. Send the recent conversation too, if the backend accepts it."""
+    if len(inspect.signature(get_answer).parameters) > 1:
+        return get_answer(message, past)
+    return get_answer(message)
+
 
 def reply(message, history):
     message = (message or "").strip()
     if not message:
         return "", history
+    # the last few turns (without the welcome text) help the bot understand follow-ups
+    past = [m for m in history if m["content"] != WELCOME][-6:]
     history = history + [{"role": "user", "content": message}]
     try:
-        answer = _executor.submit(get_answer, message).result(
+        answer = _executor.submit(ask_backend, message, past).result(
             timeout=REPLY_TIMEOUT_SECONDS)
     except ReplyTimeout:
         answer = TIMEOUT_MESSAGE
