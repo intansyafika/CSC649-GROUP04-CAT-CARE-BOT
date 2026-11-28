@@ -7,6 +7,7 @@
     --orange-soft: #FAD3AE;
     --brown: #6B4A38;
     --brown-dark: #4A3226;
+    --chat-h: min(620px, calc(100vh - 124px));
 }
 
 * {
@@ -163,18 +164,21 @@ footer p {
     margin-top: 14px;
 }
 
-/* chat popup (bottom right) */
+/* chat popup (bottom right, hidden until the round button is clicked) */
 #chat-box {
+    display: none;
     position: fixed;
     right: 24px;
     bottom: 100px;
     width: 380px;
-    height: 560px;
+    height: var(--chat-h);
     max-width: calc(100vw - 32px);
     border: 0;
     border-radius: 20px;
     box-shadow: 0 8px 30px rgba(0, 0, 0, .25);
-	display: none;
+}
+#chat-box.open {
+    display: block;
 }
 
 /* round chat button (bottom right) */
@@ -196,6 +200,44 @@ footer p {
     background: var(--orange-dark);
 }
 
-#chat-box.open {
+/* small label next to the chat button */
+#chat-label {
+    position: fixed;
+    right: 100px;
+    bottom: 40px;
+    background: #fff;
+    color: var(--brown);
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .2);
+}
+
+/* enlarge button (top right corner of the popup) */
+#chat-size {
+    display: none;
+    position: fixed;
+    right: 36px;
+    bottom: calc(100px + var(--chat-h) - 44px);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 0;
+    background: #fff;
+    color: var(--brown);
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .2);
+    z-index: 2;
+}
+#chat-box.open ~ #chat-size {
     display: block;
+}
+
+/* big mode (almost full screen) */
+body.chat-big {
+    --chat-h: calc(100vh - 124px);
+}
+body.chat-big #chat-box {
+    width: calc(100vw - 48px);
 }
