@@ -119,6 +119,29 @@ footer { display: none !important; }
 #new { background:var(--cream-2) !important; color:var(--brown) !important; border:0 !important;
        border-radius:999px !important; }
 #new:hover { background:var(--orange-soft) !important; }
+/* ---- compact layout: everything fits in one screen, only the chat scrolls ---- */
+.gradio-container { padding: 8px !important; min-height: 0 !important; }
+.gradio-container { min-width: 0 !important; max-width: min(760px, 100%) !important; }
+.pa-header { padding: 6px 14px; }
+.pa-header svg { width: 44px; height: 44px; }
+#chips { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; }
+#chips .chip { white-space: normal; line-height: 1.25; padding: 6px 12px; min-width: 0 !important; }
+#inputrow { flex-wrap: nowrap !important; gap: 8px; }
+#inputrow #send, #inputrow #new { min-width: 0 !important; padding: 0 14px; }
+.pa-note { margin: 0; }
+.gradio-container .main { padding: 0 !important; }
+.gradio-container .column { gap: 8px !important; }
+.gradio-container .html-container { padding: 0 !important; }
+.gradio-container .main, .gradio-container .wrap, .gradio-container main,
+.gradio-container .column { min-width: 0 !important; max-width: 100% !important; }
+#chips, #inputrow { min-width: 0 !important; max-width: 100% !important; }
+/* the message box keeps a normal height even when the popup was hidden while loading */
+#box textarea { height: 48px !important; min-height: 48px !important; max-height: 96px !important; }
+/* ---- inside the website popup: fill the whole popup ---- */
+html.embedded, html.embedded body { background-color: var(--cream) !important; }
+html.embedded .gradio-container { width: 100% !important; max-width: 100% !important; margin: 0 !important; }
+/* big popup: the buttons fit in one row, so the chat can be taller */
+html.embedded-big #chat { height: calc(100vh - 270px) !important; }
 """.replace("PAWURL", PAW)
 
 # Always use the light theme, even when the browser/OS is in dark mode.
@@ -130,6 +153,15 @@ HEAD = """<script>
     window.location.replace(u.toString());
   }
 })();
+// mark the page when it is shown inside the website popup (iframe)
+function markEmbedded() {
+  var inPopup = window.self !== window.top;
+  var root = document.documentElement;
+  root.classList.toggle('embedded', inPopup);
+  root.classList.toggle('embedded-big', inPopup && window.innerWidth >= 1000);
+}
+markEmbedded();
+window.addEventListener('resize', markEmbedded);
 </script>"""
 
 THEME = gr.themes.Soft(primary_hue="orange", font=[gr.themes.GoogleFont("Nunito"), "system-ui", "sans-serif"])
@@ -168,11 +200,12 @@ def reply_stream(message, history):
 
 with gr.Blocks(title="Cat Care Bot") as demo:
     gr.HTML(HEADER)
-    chat = gr.Chatbot(value=initial(), elem_id="chat", height=460,
+    chat = gr.Chatbot(value=initial(), elem_id="chat", height="calc(100vh - 331px)",
                       show_label=False, layout="bubble")
-    with gr.Row():
+    with gr.Row(elem_id="chips"):
         chips = [gr.Button(q, elem_classes="chip", size="sm") for q in SUGGESTIONS]
-    with gr.Row(equal_height=True):
+
+    with gr.Row(equal_height=True, elem_id="inputrow"):
         box = gr.Textbox(placeholder="Ask about your cat…", show_label=False,
                          container=False, scale=8, elem_id="box", max_lines=3)
         send = gr.Button("Send", elem_id="send", scale=1, min_width=70)
