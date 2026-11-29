@@ -9,7 +9,7 @@ Architecture diagram, slides (PDF), meeting notes and screenshots.
 
 ## System Flow Diagram
 
-![Cat Care Bot System Flow Diagram](./flow.png)
+![Cat Care Bot System Flow Diagram](./system-flow.png)
 
 
 ## Early Test-Checking Chatbot Details
