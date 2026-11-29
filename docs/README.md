@@ -40,6 +40,7 @@ The following document contains the early test-checking details and information 
 | Sentiment Analysis        | 1      | 3      | No empathy for stressed or annoyed users (TC11, TC12); no encouragement after thanks (TC14) |
 | Task Completion           | 3      | 0      | All list tasks completed                                                                    |
 | Out-of-Scope and Fallback | 2      | 1      | TC22: generic fallback for a booking request, with no "cannot do" message                   |
+| UX                        | –      | –      | Average score: 4.5                                                                          |
 | **Total**                 | **17** | **6**  | 17 of 23 = 73.9%                                                                            |
 
 ## Summary metrics
@@ -50,4 +51,4 @@ The following document contains the early test-checking details and information 
 - **Sentiment Handling Score:** 5 / 8 points across 4 tests = **1.25 / 2 per test**
 - **Task Completion Rate:** 3 PASS / 3 tests = **100%**
 - **Out-of-Scope and Fallback:** 2 PASS / 3 tests = **67%**
-- **UX Score:** peer review average = **not collected** (needs 1 to 5 ratings from peers)
+- **UX Score:** peer review average = 4.5/5
