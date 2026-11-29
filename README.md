@@ -36,7 +36,7 @@ Format: CSV (`data/cat_qa.csv`) 39 question-and-answer pairs across two columns:
 ## Architecture
 
 ![Architecture diagram](docs/architecture.png)
-![System flow diagram](docs/flow.png)
+![System flow diagram](docs/system-flow.png)
 
 **Cat-Care Bot** is a Python pipeline: a Gradio chat interface, keyword-based dataset retrieval, and the Google Gemini API.
 
