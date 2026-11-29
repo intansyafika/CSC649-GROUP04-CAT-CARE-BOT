@@ -164,7 +164,12 @@ Next time, you only need to activate the virtual environment (step 2, the activa
 | "The backend is not connected yet" | `src/chatbot.py` is missing. Ask the Backend Developer. |
 | The popup on the demo website is empty ("refused to connect") | The chat app is not running. Start `python app/app.py` first and check it says port 7860. |
 
-## Demo
+## Project Demonstration
+
+Watch our CAT CARE BOT system demonstration video:
+
+[Click here to watch the project demo](https://drive.google.com/drive/folders/1dBBfGJRXVAWDLLVpiI50n1tR92wPmPbP?usp=drive_link)
+
 ## Limitations
 
 - The dataset is small (39 Q&A pairs), so some cat questions are not covered. The bot then gives short general advice and recommends a veterinarian.
